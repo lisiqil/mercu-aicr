@@ -1,4 +1,3 @@
-/** MR 测试改动 */
 import { create } from 'zustand'
 import { produce } from 'immer'
 import { useEnvStore } from './env'
@@ -9,6 +8,7 @@ type RewardMapBase<T = Record<Reward.BizId, Reward.Meta>> = Omit<Record<Reward.C
 interface RewardStore {
   rewardMetaMap: Partial<Record<Reward.Cate, Record<string | number, Reward.Meta>>>
   getRewardMeta: <C extends Reward.Cate>(params: { id: number; cate: C; actId?: number }, forceFetch?: boolean) => Promise<Reward.Meta<C> | undefined>
+  clearRewardMetaMap: () => void
 }
 
 const DEFAULT_VALUE = {
@@ -63,6 +63,9 @@ export const useRewardStore = create<RewardStore>((set, get) => {
 
   return {
     rewardMetaMap: {},
+    clearRewardMetaMap: () => {
+      set({ rewardMetaMap: {} })
+    },
     getRewardMeta: async (params, forceFetch = false) => {
       const { id, cate, actId } = params
       let reward = pickRewardMeta(params)

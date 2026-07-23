@@ -1,4 +1,3 @@
-/** MR 测试改动 */
 export const REGION_LABEL: RegionMap<string> = {
   HW: '会玩',
   C: '华语服',
@@ -159,3 +158,14 @@ export const REGION_AREA: RegionMap<string> = {
 export const REGIONS = Object.keys(REGION_LABEL)
 
 export const SOUTH_EAST_REGION = ['C', 'J', 'K']
+
+/** 获取区服展示名 */
+export const getRegionLabel = (region?: string) => {
+  if (!region) return REGION_LABEL.HW
+  return REGION_LABEL[region as RegionList] || region
+}
+
+/** 判断是否为合法区服编码 */
+export const isValidRegion = (region: string): region is RegionList => {
+  return REGIONS.includes(region)
+}

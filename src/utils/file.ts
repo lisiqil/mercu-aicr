@@ -1,18 +1,28 @@
-/** MR 测试改动 */
 import { useEnvStore } from '@/store/env'
 import { message } from 'antd'
 import axios from 'axios'
 import { utils, writeFile } from 'xlsx'
 
 export const readFile = (file: File) =>
-  new Promise((resolve) => {
+  new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.readAsArrayBuffer(file)
 
-    reader.onload = (e) => {
+    reader.onload = () => {
       resolve(reader.result)
     }
+    reader.onerror = () => {
+      reject(reader.error)
+    }
   })
+
+/** 将字节数格式化为可读文件大小 */
+export const formatFileSize = (size: number) => {
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
+  // 超过 1MB 时直接按 KB 换算结果标注为 MB
+  return `${(size / 1024).toFixed(1)} MB`
+}
 
 export const downloadFile = (data: any[], fileName: string) => {
   const sheet = utils.json_to_sheet(data)

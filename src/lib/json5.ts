@@ -1,4 +1,3 @@
-/** MR 测试改动 */
 import json5 from "json5";
 
 const originParse = JSON.parse;
@@ -31,3 +30,16 @@ Object.defineProperties(JSON, {
     configurable: true,
   },
 });
+
+/** 安全解析 JSON，失败时返回 fallback */
+export const safeParseJson = <T = unknown>(text: string, fallback: T | null = null): T | null => {
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    try {
+      return json5.parse(text) as T;
+    } catch {
+      return fallback;
+    }
+  }
+};
