@@ -1,3 +1,4 @@
+/** MR 测试改动 */
 export const REGION_LABEL: RegionMap<string> = {
   HW: '会玩',
   C: '华语服',

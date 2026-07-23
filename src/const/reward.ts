@@ -1,3 +1,4 @@
+/** MR 测试改动 */
 import { keyBy } from 'lodash'
 
 export const REWARD_MAP: Record<Reward.Cate, { label: string; value: Reward.Cate; key: Reward.Cate; id: number }> = {

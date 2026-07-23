@@ -1,3 +1,4 @@
+/** MR 测试改动 */
 import json5 from "json5";
 
 const originParse = JSON.parse;

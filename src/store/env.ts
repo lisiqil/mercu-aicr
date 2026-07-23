@@ -1,3 +1,4 @@
+/** MR 测试改动 */
 import {
   REGION_DEFAULT_LANG,
   REGIONS,
