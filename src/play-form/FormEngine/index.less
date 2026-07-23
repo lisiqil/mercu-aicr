@@ -1,0 +1,41 @@
+.play-form-engine {
+  &__tabs {
+    > .ant-tabs-content-holder {
+      height: 100%;
+
+      > .ant-tabs-content-top {
+        height: 100%;
+
+        > .ant-tabs-tabpane {
+          height: 100%;
+          overflow: auto;
+        }
+      }
+    }
+  }
+
+  .play-form-controller {
+    &__status-error {
+      border-color: rgb(239 68 68);
+
+      .ant-input,
+      .ant-input-outlined,
+      .ant-input-number,
+      .ant-input-number-outlined,
+      .ant-select-selector {
+        border-color: rgb(239 68 68);
+      }
+    }
+    &__status-warning {
+      border-color: rgb(249 115 22);
+
+      .ant-input,
+      .ant-input-outlined,
+      .ant-input-number,
+      .ant-input-number-outlined,
+      .ant-select-selector {
+        border-color: rgb(249 115 22);
+      }
+    }
+  }
+}
