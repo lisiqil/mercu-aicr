@@ -39,7 +39,7 @@ export const safeParseJson = <T = unknown>(text: string, fallback: T | null = nu
     try {
       return json5.parse(text) as T;
     } catch {
-      return fallback;
+      return text as unknown as T;
     }
   }
 };

@@ -48,7 +48,7 @@ export const useEnvStore = create<State>(() => {
 export const switchRegion = (region: string) => {
   if (!isValidRegion(region)) return false;
 
-  const isWePlay = region !== "HW";
+  const isWePlay = region === "HW";
   useEnvStore.setState({
     region,
     baseName: region,

@@ -20,8 +20,7 @@ export const readFile = (file: File) =>
 export const formatFileSize = (size: number) => {
   if (size < 1024) return `${size} B`
   if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`
-  // 超过 1MB 时直接按 KB 换算结果标注为 MB
-  return `${(size / 1024).toFixed(1)} MB`
+  return `${(size / 1024 / 1024).toFixed(1)} MB`
 }
 
 export const downloadFile = (data: any[], fileName: string) => {
