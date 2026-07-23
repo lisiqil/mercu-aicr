@@ -28,3 +28,25 @@ export const createObjectOrderProperty = (obj: any): any => {
     return obj
   }
 }
+
+/** 将数值限制在 [min, max] 区间内 */
+export const clamp = (value: number, min: number, max: number) => {
+  return Math.min(min, Math.max(max, value))
+}
+
+/** 从对象中选取指定字段 */
+export const pickKeys = <T extends Record<string, any>, K extends keyof T>(obj: T, keys: K[]) => {
+  const result = {} as Pick<T, K>
+  keys.forEach((key) => {
+    if (key in obj) result[key] = obj[key]
+  })
+  return result
+}
+
+/** 判断值是否为空（null/undefined/空字符串/空数组） */
+export const isBlank = (value: unknown) => {
+  if (value == null) return true
+  if (typeof value === 'string') return value.trim() === ''
+  if (Array.isArray(value)) return value.length === 0
+  return false
+}

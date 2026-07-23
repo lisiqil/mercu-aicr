@@ -161,3 +161,19 @@
 .around {
   justify-content: space-between;
 }
+
+.fx-gap-4 {
+  gap: 4px;
+}
+
+.fx-gap-8 {
+  gap: 8px;
+}
+
+.fx-gap-12 {
+  gap: 12px;
+}
+
+.fx-gap-16 {
+  gap: 16px;
+}

@@ -2,6 +2,7 @@ import {
   REGION_DEFAULT_LANG,
   REGIONS,
   SOUTH_EAST_REGION,
+  isValidRegion,
 } from "@/const/region";
 import { create } from "zustand";
 
@@ -42,3 +43,20 @@ export const useEnvStore = create<State>(() => {
     isHW,
   };
 });
+
+/** 切换当前区服并同步相关派生字段 */
+export const switchRegion = (region: string) => {
+  if (!isValidRegion(region)) return false;
+
+  const isWePlay = region !== "HW";
+  useEnvStore.setState({
+    region,
+    baseName: region,
+    currentLang: REGION_DEFAULT_LANG[region],
+    isWePlay,
+    isHW: region === "HW",
+    isSouthEaseRegion: SOUTH_EAST_REGION.includes(region),
+    appId: isWePlay ? undefined : 2,
+  });
+  return true;
+};

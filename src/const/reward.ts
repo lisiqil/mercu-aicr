@@ -511,3 +511,13 @@ export const REWARD_SUBTYPE_MAP = {
     }
   ]
 }
+
+/** 根据奖励分类获取中文标签 */
+export const getRewardCateLabel = (cate: Reward.Cate) => {
+  return REWARD_MAP[cate]?.label || cate
+}
+
+/** 判断分类是否在奖励映射中 */
+export const hasRewardCate = (cate: string): cate is Reward.Cate => {
+  return cate in REWARD_MAP
+}
