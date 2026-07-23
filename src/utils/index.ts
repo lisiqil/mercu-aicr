@@ -31,7 +31,7 @@ export const createObjectOrderProperty = (obj: any): any => {
 
 /** 将数值限制在 [min, max] 区间内 */
 export const clamp = (value: number, min: number, max: number) => {
-  return Math.min(min, Math.max(max, value))
+  return Math.max(min, Math.min(max, value))
 }
 
 /** 从对象中选取指定字段 */

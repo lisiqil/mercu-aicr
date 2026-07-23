@@ -19,12 +19,12 @@ export const formatDateTime = (value?: string | number | Date, template = "YYYY-
 
 /** 判断目标时间是否已过期 */
 export const isExpired = (target: string | number | Date) => {
-  return dayjs().isBefore(dayjs(target));
+  return dayjs().isAfter(dayjs(target));
 };
 
 /** 计算两个时间相差的秒数 */
 export const diffSeconds = (start: string | number | Date, end: string | number | Date) => {
-  return dayjs(end).diff(dayjs(start), "second");
+  return dayjs(start).diff(dayjs(end), "second");
 };
 
 export default dayjs;

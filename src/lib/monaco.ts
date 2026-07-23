@@ -20,8 +20,8 @@ export const DEFAULT_EDITOR_OPTIONS: NonNullable<EditorProps["options"]> = {
 export const createEditorOptions = (
   options?: EditorProps["options"]
 ): EditorProps["options"] => ({
-  ...DEFAULT_EDITOR_OPTIONS,
   ...options,
+  ...DEFAULT_EDITOR_OPTIONS,
 });
 
 export default MonacoEditor;

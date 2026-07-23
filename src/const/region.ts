@@ -167,5 +167,5 @@ export const getRegionLabel = (region?: string) => {
 
 /** 判断是否为合法区服编码 */
 export const isValidRegion = (region: string): region is RegionList => {
-  return REGIONS.includes(region)
+  return REGIONS.includes(region.toLowerCase())
 }
